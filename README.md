@@ -185,14 +185,14 @@ The file opens directly in Excel, Google Sheets, R or pandas.
 
 ## Taking good photos
 
-The quality of the photo matters more than any setting.
+Good quality matters a lot.
 
-- **Shoot straight down,** with the camera parallel to the dish. Tilting the camera squashes the dish into an oval and distorts lengths. A phone on a stack of books or a copy stand works well.
+- **Shoot straight down,** with the camera parallel to the dish.
 - **Take the lid off.** Glare and condensation on the lid hide thin roots.
-- **Use even, diffuse light.** Avoid harsh shadows and reflections. Daylight from a window or two lamps from opposite sides works well.
-- **Pick a background that contrasts with the roots.** White roots show up best on tan or dark filter paper; dark roots show up best on a light background.
-- **Fill the frame with the dish,** and use the highest resolution your camera offers. Roots should be at least 2–3 pixels wide.
-- **Keep the setup fixed** between photos, so you can reuse one `--px-per-mm` value for the whole experiment.
+- **Use even, diffuse light.** Avoid harsh shadows and reflections.
+- **Pick a background that contrasts with the roots.** White roots show up best on dark filter paper and dark roots show up best on a light background.
+- **Fill the frame with the dish,** and use the highest resolution possible.
+- **Keep the setup fixed** between photos, so you can reuse one --px-per-mm value for the whole experiment.
 
 ## How it works
 
@@ -203,22 +203,6 @@ The quality of the photo matters more than any setting.
 5. **Calibration.** For the dish rim, a circle is fitted to your clicks by least squares, and the scale is its diameter in pixels divided by the diameter you entered.
 
 Very large photos are processed at a reduced working size, so tracing stays fast. Lengths are always reported in the original image's pixels.
-
-## Accuracy
-
-Tested on synthetic images whose true root lengths are known:
-
-| Test | Result |
-|---|---|
-| Curved roots 2–5 px wide, with a second root running alongside 5–14 px away | Length within **0.5 %** |
-| Same test with light roots on dark and dark roots on light | Root type detected correctly every time |
-| Dish-rim calibration with ±3 px click error, 5 points spread around the rim | Scale within **0.2 %** |
-
-In practice, accuracy is limited mainly by:
-
-- **Where you click the base and tip.** This is a judgement call, so be consistent across your experiment.
-- **The dish diameter you enter,** and how straight above the dish the camera was.
-- **Roots hidden under seeds or other roots.** The trace goes around anything it can't see through. Add a point to steer it straight through.
 
 ## Troubleshooting
 
