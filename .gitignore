@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+*_measured.png
+radicle_lengths.csv
+
+measure_radicle/radicle.jpg
+docs/images/
