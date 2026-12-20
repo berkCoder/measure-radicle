@@ -34,7 +34,7 @@ You need **Python 3.10 or newer**.
 1. Download the project:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/measure-radicle.git
+   git clone https://github.com/berkCoder/measure-radicle.git
    cd measure-radicle
    ```
 
@@ -84,11 +84,11 @@ The lengths are printed in the terminal, added to `radicle_lengths.csv`, and dra
 
 The program has to know how many pixels make up one millimetre. There are three ways to tell it.
 
-| Method | Command | Best when |
-|---|---|---|
-| Dish rim | `--dish-mm 90` | There is no ruler in the photo. |
-| Ruler | `--scale-mm 10` (default) | A ruler is in the photo. |
-| Known scale | `--px-per-mm 8.978` | Every photo was taken with the same camera setup. |
+| Method      | Command                   | Best when                                         |
+| ----------- | ------------------------- | ------------------------------------------------- |
+| Dish rim    | `--dish-mm 90`            | There is no ruler in the photo.                   |
+| Ruler       | `--scale-mm 10` (default) | A ruler is in the photo.                          |
+| Known scale | `--px-per-mm 8.978`       | Every photo was taken with the same camera setup. |
 
 **Dish rim.** Click 5–8 points spread evenly around the rim of the dish. A yellow circle is fitted through your clicks, and it should sit on the rim. If your points are bunched together or one of them misses the rim, the window explains the problem in red and asks you to click again.
 
@@ -121,14 +121,14 @@ When every root is done, a summary window shows each length and where it was sav
 
 ## Controls
 
-| Key / action | Effect |
-|---|---|
-| Left click | Place a point |
-| Drag | Draw a box (Step 2 and the ruler box) |
-| `Enter` or `Space` | Accept and continue |
-| `u` | Undo the last point or box |
-| `r` | Clear all points or boxes in this window |
-| `Esc` | Quit the program. Results already saved are kept. |
+| Key / action       | Effect                                            |
+| ------------------ | ------------------------------------------------- |
+| Left click         | Place a point                                     |
+| Drag               | Draw a box (Step 2 and the ruler box)             |
+| `Enter` or `Space` | Accept and continue                               |
+| `u`                | Undo the last point or box                        |
+| `r`                | Clear all points or boxes in this window          |
+| `Esc`              | Quit the program. Results already saved are kept. |
 
 ## Command-line options
 
@@ -136,15 +136,15 @@ When every root is done, a summary window shows each length and where it was sav
 python measure_radicle/main.py [IMAGES ...] [options]
 ```
 
-| Option | Default | Description |
-|---|---|---|
-| `IMAGES` | `radicle.jpg` | One or more `.jpg`, `.jpeg` or `.png` files, or folders containing them. |
-| `--dish-mm MM` | – | Calibrate from the dish rim; MM is the dish diameter. |
-| `--scale-mm MM` | `10` | The distance between the two ruler marks you click. |
-| `--px-per-mm N` | – | Skip calibration and use this scale. |
-| `--polarity` | `auto` | `light` for roots lighter than the background, `dark` for darker ones. |
-| `--csv FILE` | `radicle_lengths.csv` | The CSV file results are added to. |
-| `--debug` | off | After each root, show the root-strength map used for tracing. |
+| Option          | Default               | Description                                                              |
+| --------------- | --------------------- | ------------------------------------------------------------------------ |
+| `IMAGES`        | `radicle.jpg`         | One or more `.jpg`, `.jpeg` or `.png` files, or folders containing them. |
+| `--dish-mm MM`  | –                     | Calibrate from the dish rim; MM is the dish diameter.                    |
+| `--scale-mm MM` | `10`                  | The distance between the two ruler marks you click.                      |
+| `--px-per-mm N` | –                     | Skip calibration and use this scale.                                     |
+| `--polarity`    | `auto`                | `light` for roots lighter than the background, `dark` for darker ones.   |
+| `--csv FILE`    | `radicle_lengths.csv` | The CSV file results are added to.                                       |
+| `--debug`       | off                   | After each root, show the root-strength map used for tracing.            |
 
 Examples:
 
@@ -162,14 +162,14 @@ When you pass a folder, every `.jpg`, `.jpeg` and `.png` in it is measured in al
 
 Each measured root adds one row. Results from earlier runs are kept, so one file can collect a whole experiment.
 
-| Column | Meaning |
-|---|---|
-| `image` | File name of the photo |
-| `radicle` | Box number from Step 2 |
-| `length_mm` | Length in millimetres |
-| `length_px` | Length in pixels, before conversion |
-| `px_per_mm` | Scale used for this photo |
-| `method` | Whether the root was traced as light or dark, and how many clicks were used |
+| Column      | Meaning                                                                     |
+| ----------- | --------------------------------------------------------------------------- |
+| `image`     | File name of the photo                                                      |
+| `radicle`   | Box number from Step 2                                                      |
+| `length_mm` | Length in millimetres                                                       |
+| `length_px` | Length in pixels, before conversion                                         |
+| `px_per_mm` | Scale used for this photo                                                   |
+| `method`    | Whether the root was traced as light or dark, and how many clicks were used |
 
 ```csv
 image,radicle,length_mm,length_px,px_per_mm,method
@@ -206,17 +206,17 @@ Very large photos are processed at a reduced working size, so tracing stays fast
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| `Could not find radicle.jpg` | Give the path to your photo: `python measure_radicle/main.py path/to/photo.jpg`. |
-| The red line jumps to another root | Click a point on the correct root between the base and tip. |
-| The red line ignores a faint root | Try `--polarity light` or `--polarity dark`, and use `--debug` to see whether the root shows up in the strength map. If it doesn't, retake the photo with better contrast or a higher resolution. |
-| "crosses an area with no visible root" warning | Part of the trace runs through background. Check the red line and add a point where it leaves the root. |
-| The dish circle is rejected | Spread the points around the whole rim instead of one side, and click exactly on the rim edge. |
-| "rim is slightly out of round" warning | The camera wasn't straight above the dish. Lengths may be off by about 1 %; retake the photo if that matters. |
-| Windows are too big or small for the screen | Change `MAX_W` and `MAX_H` near the top of `main.py`. |
-| `ImportError: libGL.so.1` (Linux) | Install the OpenGL library OpenCV needs: `sudo apt install libgl1`. |
-| No window appears | The program needs a desktop session. It won't open windows over plain SSH or inside a headless server. |
+| Problem                                        | Fix                                                                                                                                                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Could not find radicle.jpg`                   | Give the path to your photo: `python measure_radicle/main.py path/to/photo.jpg`.                                                                                                                  |
+| The red line jumps to another root             | Click a point on the correct root between the base and tip.                                                                                                                                       |
+| The red line ignores a faint root              | Try `--polarity light` or `--polarity dark`, and use `--debug` to see whether the root shows up in the strength map. If it doesn't, retake the photo with better contrast or a higher resolution. |
+| "crosses an area with no visible root" warning | Part of the trace runs through background. Check the red line and add a point where it leaves the root.                                                                                           |
+| The dish circle is rejected                    | Spread the points around the whole rim instead of one side, and click exactly on the rim edge.                                                                                                    |
+| "rim is slightly out of round" warning         | The camera wasn't straight above the dish. Lengths may be off by about 1 %; retake the photo if that matters.                                                                                     |
+| Windows are too big or small for the screen    | Change `MAX_W` and `MAX_H` near the top of `main.py`.                                                                                                                                             |
+| `ImportError: libGL.so.1` (Linux)              | Install the OpenGL library OpenCV needs: `sudo apt install libgl1`.                                                                                                                               |
+| No window appears                              | The program needs a desktop session. It won't open windows over plain SSH or inside a headless server.                                                                                            |
 
 ## Contributing
 
