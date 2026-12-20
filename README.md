@@ -29,7 +29,7 @@ Measure the length of seedling roots (radicles) in petri dish photos. Click wher
 
 ## Installation
 
-You need **Python 3.10 or newer**. Check your version with `python3 --version`.
+You need **Python 3.10 or newer**.
 
 1. Download the project:
 
